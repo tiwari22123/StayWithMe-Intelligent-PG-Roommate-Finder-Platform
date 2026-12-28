@@ -10,8 +10,8 @@ const app = express();
 const server = http.createServer(app);
 
 const authRoutes = require("./routes/authRoutes");
-const pgRoutes = require("./routes/pgRoutes");
-const roommateRoutes = require("./routes/roommateRoutes");
+const pgRoutes = require("./routes/PgRoutes");
+const roommateRoutes = require("./routes/RoommateRoutes");
 const favoriteRoutes = require("./routes/favoriteRoutes");
 const Message = require("./models/Message");
 const protect = require("./middleware/authMiddleware");
@@ -45,6 +45,25 @@ app.use("/api/roommate", roommateRoutes);
 app.use("/api/favorite", favoriteRoutes);
 
 
+// GET TOTAL UNREAD MESSAGE COUNT
+app.get("/api/messages/unread/count", protect, async (req, res) => {
+  try {
+    const currentUserId = req.user.id;
+
+    const unreadCount = await Message.countDocuments({
+      receiver: currentUserId,
+      status: { $ne: "read" },
+    });
+
+    res.status(200).json({ unreadCount });
+  } catch (error) {
+    console.error("Unread Count Error:", error.message);
+    res.status(500).json({
+      message: "Unable to get unread message count",
+    });
+  }
+});
+
 // GET CHAT HISTORY
 app.get("/api/messages/:otherUserId", protect, async (req, res) => {
   try {
@@ -63,25 +82,6 @@ app.get("/api/messages/:otherUserId", protect, async (req, res) => {
     console.error("Chat history error:", error.message);
     res.status(500).json({
       message: "Unable to load chat history",
-    });
-  }
-});
-
-// GET TOTAL UNREAD MESSAGE COUNT
-app.get("/api/messages/unread/count", protect, async (req, res) => {
-  try {
-    const currentUserId = req.user.id;
-
-    const unreadCount = await Message.countDocuments({
-      receiver: currentUserId,
-      status: { $ne: "read" },
-    });
-
-    res.status(200).json({ unreadCount });
-  } catch (error) {
-    console.error("Unread Count Error:", error.message);
-    res.status(500).json({
-      message: "Unable to get unread message count",
     });
   }
 });
@@ -258,6 +258,6 @@ io.on("connection", (socket) => {
 });
 
 // Start HTTP and Socket.IO together
-server.listen(PORT, () => {
+server.listen(PORT, "0.0.0.0", () => {
   console.log(`Server Running on ${PORT}`);
 });
