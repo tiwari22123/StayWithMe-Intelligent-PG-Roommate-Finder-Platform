@@ -5,11 +5,11 @@ const {
   getAllPgs,
   searchPgByCity,
   filterByRent
-} = require("../controllers/pgController");
-const protect =require("../middleware/authMiddleware");
+} = require("../controllers/PgController");
+const protect = require("../middleware/authMiddleware");
 const router = express.Router();
 
-router.post("/add", protect,addPg);
+router.post("/add", protect, addPg);
 
 router.get("/all", getAllPgs);
 

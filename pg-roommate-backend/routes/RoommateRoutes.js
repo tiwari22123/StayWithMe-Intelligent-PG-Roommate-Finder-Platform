@@ -8,7 +8,7 @@ const {
   getMyProfile,
   updateMyProfile,
   deleteMyProfile
-} = require("../controllers/roommateController");
+} = require("../controllers/RoommateController");
 
 const protect = require("../middleware/authMiddleware");
 
