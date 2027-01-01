@@ -100,6 +100,7 @@ const io = new Server(server, {
     origin: [
       "http://localhost:8081",
       "http://127.0.0.1:8081",
+      "https://staywithme-frontend-gq9g2criz-adya21.vercel.app",
     ],
     methods: ["GET", "POST"],
   },
