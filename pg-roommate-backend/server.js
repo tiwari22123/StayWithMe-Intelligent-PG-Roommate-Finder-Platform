@@ -18,15 +18,18 @@ const protect = require("./middleware/authMiddleware");
 
 const PORT = process.env.PORT || 5000;
 
+
 app.use(
   cors({
     origin: [
       "http://localhost:8081",
       "http://127.0.0.1:8081",
+      "https://staywithme-frontend-gq9g2criz-adya21.vercel.app",
     ],
     credentials: true,
   })
 );
+
 
 app.use(express.json());
 
